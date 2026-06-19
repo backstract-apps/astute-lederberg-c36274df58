@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: astute-lederberg-c36274df58-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: astute-lederberg-c36274df58
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort

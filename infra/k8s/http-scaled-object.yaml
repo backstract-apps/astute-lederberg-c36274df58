@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: astute-lederberg-c36274df58-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-d4f60f-coll-314cf56ded37460e8c335e5cde1e061f/ # e.g. /infallible-naveen-... astute-lederberg-c36274df58/
+  scaleTargetRef:
+    name: astute-lederberg-c36274df58-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: astute-lederberg-c36274df58-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
